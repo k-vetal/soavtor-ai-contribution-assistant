@@ -13,7 +13,7 @@
 | Прототип, версия 2 «nexra» (тёмная агентная консоль) | https://k-vetal.github.io/soavtor-ai-contribution-assistant/prototype/v2/ |
 | Прототип, версия 1 «классика» (светлый интерфейс) | https://k-vetal.github.io/soavtor-ai-contribution-assistant/prototype/v1/ |
 | Руководство студента (PDF, 7 с.) | https://k-vetal.github.io/soavtor-ai-contribution-assistant/docs/guide-student.pdf |
-| Руководство преподавателя (PDF, 7 с.) | https://k-vetal.github.io/soavtor-ai-contribution-assistant/docs/guide-teacher.pdf |
+| Руководство преподавателя (PDF, 8 с.) | https://k-vetal.github.io/soavtor-ai-contribution-assistant/docs/guide-teacher.pdf |
 | Исходный бриф кейса | [`BRIEF.md`](BRIEF.md) |
 | Обоснование решения (научная база) | [`soavtor_assistant_framework.md`](soavtor_assistant_framework.md) |
 | Исходники прототипа и автотесты | [`prototype/`](prototype/) · [репозиторий](https://github.com/k-vetal/soavtor-ai-contribution-assistant) |
