@@ -3,36 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Соавтор — ассистент оценки личного вклада в ИИ-продукт</title>
-<link rel="stylesheet" href="css/styles.css">
+<title>Соавтор · прототип интерфейса — выбор версии дизайна</title>
+<style>
+  :root {
+    --ink: #10131c; --muted: #5b6478; --line: #e3e6f0; --accent: #4b45d6; --accent2: #0d9488;
+    --font: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    --mono: "JetBrains Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; font-family: var(--font); color: var(--ink);
+    background:
+      radial-gradient(1100px 500px at 8% -10%, #e8e6fd 0%, rgba(232,230,253,0) 60%),
+      radial-gradient(900px 460px at 96% 0%, #dff4f1 0%, rgba(223,244,241,0) 58%),
+      #f5f6fa;
+    display: flex; align-items: center; justify-content: center; padding: 40px 20px;
+  }
+  .wrap { width: 100%; max-width: 1000px; }
+  .eyebrow {
+    font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 10px;
+  }
+  h1 { font-size: 36px; line-height: 1.15; margin: 0 0 12px; letter-spacing: -.02em; }
+  .lead { font-size: 16px; color: var(--muted); max-width: 680px; margin: 0 0 28px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .card {
+    display: flex; flex-direction: column; gap: 12px; padding: 24px;
+    background: #fff; border: 1px solid var(--line); border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(16,19,28,.07); text-decoration: none; color: inherit;
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 16px 38px rgba(16,19,28,.14); border-color: #cdd3e6; }
+  .card.v2 { background: linear-gradient(150deg, #0b0c14 0%, #141528 55%, #10202b 100%); color: #eef0f7; border-color: #262a3d; }
+  .tag {
+    display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+    font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 999px; background: #eceafe; color: var(--accent); font-weight: 700;
+  }
+  .card.v2 .tag { background: rgba(139,92,246,.16); color: #b39bff; }
+  .card h2 { font-size: 22px; margin: 0; }
+  .card p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.55; }
+  .card.v2 p { color: #9aa3b8; }
+  .card ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--muted); }
+  .card.v2 ul { color: #9aa3b8; }
+  .card li { margin-bottom: 4px; }
+  .go { margin-top: auto; font-size: 14px; font-weight: 650; color: var(--accent); }
+  .card.v2 .go { color: #7ee7e0; }
+  .footer { margin-top: 26px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+  code { font-family: var(--mono); font-size: 12.5px; background: #eceef6; padding: 2px 6px; border-radius: 6px; }
+  .card.v2 code { background: rgba(255,255,255,.09); color: #d6dbf0; }
+  @media (max-width: 760px) { .grid { grid-template-columns: minmax(0, 1fr); } h1 { font-size: 27px; } }
+</style>
 </head>
 <body>
-<header class="topbar">
-  <a class="brand" href="#/">
-    <span class="brand-mark">С</span>
-    <span class="brand-text">
-      <strong>Соавтор</strong>
-      <small>оценка личного вклада в продукт, созданный с ИИ-агентом</small>
-    </span>
-  </a>
-  <nav class="nav" id="nav"></nav>
-  <div class="topbar-right">
-    <span class="pill pill-ghost" id="role-pill">демо-данные</span>
+<div class="wrap">
+  <div class="eyebrow">Прототип «Соавтор» · две версии интерфейса</div>
+  <h1>Одна логика брифа — два дизайна</h1>
+  <p class="lead">Доменное ядро (метрики «ШОВ», семейства направлений, пул щупов, сценарий сессии,
+    аналитика и сборка отчёта) общее для обеих версий: лежит в <code>shared/</code>. Отличается
+    только слой интерфейса — разметка, стили и оболочка навигации.</p>
+
+  <div class="grid">
+    <a class="card" href="v1/">
+      <span class="tag">Версия 1 · классика</span>
+      <h2>Светлый академичный интерфейс</h2>
+      <p>Верхняя навигация, светлые карточки, радар в фиолетово-синей гамме. Версия, с которой
+        начинался прототип: спокойная подача, удобна для печати и разбора за столом.</p>
+      <ul>
+        <li>Топбар с плоской навигацией</li>
+        <li>Светлая тема, радиус 18 px, тонкие границы</li>
+        <li>Печатные стили для PDF-разбора отчёта</li>
+      </ul>
+      <span class="go">Открыть v1 →</span>
+    </a>
+
+    <a class="card v2" href="v2/">
+      <span class="tag">Версия 2 · nexra</span>
+      <h2>Тёмная агентная консоль</h2>
+      <p>Новый дизайн по мотивам референса NEXRA — AI Agent Platform: тёмный холст с неоновыми
+        градиентами, стеклянные панели, сайдбар-рейл, монотайп-лейблы и акцент на «живом» ассистенте.</p>
+      <ul>
+        <li>Сайдбар-рейл, топбар с контекстом сессии</li>
+        <li>Стеклянные карточки, glow-акценты, градиентный радар</li>
+        <li>Чат с агентом как центральный элемент брифа</li>
+      </ul>
+      <span class="go">Открыть v2 →</span>
+    </a>
   </div>
-</header>
 
-<main id="app" class="app" aria-live="polite"></main>
-
-<footer class="footer">
-  <span>Прототип для пилота · дисциплина «Проектирование и разработка ИС»</span>
-  <span class="footer-note">Ассистент не выставляет оценку: он готовит суждение преподавателя. Честное раскрытие ИИ-вклада не понижает результат.</span>
-</footer>
-
-<script src="js/data.js"></script>
-<script src="js/ui.js"></script>
-<script src="js/views-core.js"></script>
-<script src="js/views-session.js"></script>
-<script src="js/views-teacher.js"></script>
-<script src="js/app.js"></script>
+  <p class="footer">
+    Запуск: <code>node prototype/server.js</code> → <code>http://localhost:5173</code>
+    (или откройте <code>prototype/index.html</code> напрямую в браузере).
+    Проверка обеих версий: <code>node prototype/smoke-test.js</code>.
+    Внутри каждой версии в шапке есть ссылка на соседнюю — можно сравнивать интерфейсы на одном
+    и том же проекте: данные и состояние общие для домена, но хранятся раздельно по префиксу версии.
+  </p>
+</div>
 </body>
 </html>

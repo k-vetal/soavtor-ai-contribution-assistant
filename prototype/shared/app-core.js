@@ -5,15 +5,26 @@
   'use strict';
   var SOA = global.SOA;
 
-  var NAV = [
-    { route: '', label: 'Обзор' },
-    { route: 'student', label: 'Студент' },
-    { route: 'declaration', label: 'Декларация' },
-    { route: 'session', label: 'Бриф' },
-    { route: 'report', label: 'Отчёт' },
-    { route: 'teacher', label: 'Преподаватель' },
-    { route: 'probes', label: 'Пул щупов' }
-  ];
+  /* ---------- Оболочка версии ----------
+   * Навигацию и дополнительные эффекты задаёт файл <version>/js/shell.js,
+   * который подключается ДО этого скрипта. Здесь только значения по умолчанию.
+   */
+  SOA.SHELL = SOA.SHELL || {};
+  SOA.SHELL.hostId = SOA.SHELL.hostId || 'app';
+  SOA.SHELL.navId = SOA.SHELL.navId || 'nav';
+  SOA.SHELL.renderNav = SOA.SHELL.renderNav || null;
+  SOA.SHELL.afterRender = SOA.SHELL.afterRender || null;
+  if (!SOA.SHELL.nav || !SOA.SHELL.nav.length) {
+    SOA.SHELL.nav = [
+      { route: '', label: 'Обзор' },
+      { route: 'student', label: 'Студент' },
+      { route: 'declaration', label: 'Декларация' },
+      { route: 'session', label: 'Бриф' },
+      { route: 'report', label: 'Отчёт' },
+      { route: 'teacher', label: 'Преподаватель' },
+      { route: 'probes', label: 'Пул щупов' }
+    ];
+  }
 
   function defaultState() {
     return {
@@ -251,9 +262,13 @@
   }
 
   function renderNav(active) {
-    var nav = document.getElementById('nav');
+    if (typeof SOA.SHELL.renderNav === 'function') {
+      SOA.SHELL.renderNav(active);
+      return;
+    }
+    var nav = document.getElementById(SOA.SHELL.navId);
     if (!nav) return;
-    nav.innerHTML = NAV.map(function (n) {
+    nav.innerHTML = SOA.SHELL.nav.map(function (n) {
       var isActive = (active === 'landing' && n.route === '') || n.route === active;
       return '<a href="#/' + n.route + '" class="' + (isActive ? 'active' : '') + '">' + n.label + '</a>';
     }).join('');
@@ -265,15 +280,17 @@
 
     /* Пересоздаём host-узел: снимаем слушатели предыдущего экрана,
        иначе обработчики накапливались бы при каждом переходе. */
-    var host = document.getElementById('app');
+    var host = document.getElementById(SOA.SHELL.hostId);
     var fresh = host.cloneNode(false);
     if (host.parentNode && typeof host.parentNode.replaceChild === 'function') {
       host.parentNode.replaceChild(fresh, host);
     }
 
     fresh.innerHTML = view.render(parsed.params, state);
+    document.body.setAttribute('data-route', parsed.name);
     if (typeof view.mount === 'function') view.mount(parsed.params, state);
     renderNav(parsed.name);
+    if (typeof SOA.SHELL.afterRender === 'function') SOA.SHELL.afterRender(parsed);
     global.scrollTo(0, 0);
   };
 

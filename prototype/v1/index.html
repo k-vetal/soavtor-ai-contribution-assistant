@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Соавтор — ассистент оценки личного вклада в ИИ-продукт</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/">
+    <span class="brand-mark">С</span>
+    <span class="brand-text">
+      <strong>Соавтор</strong>
+      <small>оценка личного вклада в продукт, созданный с ИИ-агентом</small>
+    </span>
+  </a>
+  <nav class="nav" id="nav"></nav>
+  <div class="topbar-right">
+    <a class="pill pill-ghost" href="../v2/" title="Новый тёмный дизайн интерфейса">версия v1 · перейти на v2 →</a>
+  </div>
+</header>
+
+<main id="app" class="app" aria-live="polite"></main>
+
+<footer class="footer">
+  <span>Прототип для пилота · дисциплина «Проектирование и разработка ИС»</span>
+  <span class="footer-note">Ассистент не выставляет оценку: он готовит суждение преподавателя. Честное раскрытие ИИ-вклада не понижает результат.</span>
+</footer>
+
+<script src="../shared/domain.js"></script>
+<script src="../shared/core.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/views-core.js"></script>
+<script src="js/views-session.js"></script>
+<script src="js/views-teacher.js"></script>
+<script src="../shared/app-core.js"></script>
+</body>
+</html>

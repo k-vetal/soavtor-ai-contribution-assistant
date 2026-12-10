@@ -115,22 +115,25 @@
   var SOA = global.SOA;
   var UI = SOA.UI;
 
-/* ---------- Локальное хранилище (состояние демо) ---------- */
-
-var STORE_KEY = 'soavtor.prototype.v1';
+/* ---------- Локальное хранилище (состояние демо) ----------
+ * Ключ можно переопределить до загрузки: SOA.STORE_KEY (v1/v2 хранят состояние раздельно).
+ */
 
 SOA.store = {
+  key: function () {
+    return global.SOA.STORE_KEY || 'soavtor.prototype.v1';
+  },
   load: function () {
     try {
-      var raw = global.localStorage.getItem(STORE_KEY);
+      var raw = global.localStorage.getItem(SOA.store.key());
       return raw ? JSON.parse(raw) : null;
     } catch (e) { return null; }
   },
   save: function (state) {
-    try { global.localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* приватный режим */ }
+    try { global.localStorage.setItem(SOA.store.key(), JSON.stringify(state)); } catch (e) { /* приватный режим */ }
   },
   reset: function () {
-    try { global.localStorage.removeItem(STORE_KEY); } catch (e) { /* ignore */ }
+    try { global.localStorage.removeItem(SOA.store.key()); } catch (e) { /* ignore */ }
   }
 };
 
