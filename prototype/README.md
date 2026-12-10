@@ -22,7 +22,10 @@
 
 ## Запуск
 
-Требуется только Node.js (без зависимостей и сборки):
+Публичная демонстрация без установки:
+**https://k-vetal.github.io/soavtor-ai-contribution-assistant/** — витрина, из неё `/prototype/v1/` и `/prototype/v2/`.
+
+Локально требуется только Node.js (без зависимостей и сборки):
 
 ```bash
 cd prototype

@@ -1,5 +1,19 @@
 # Соавтор — ассистент оценки личного вклада в продукт, созданный с ИИ-агентом
 
+## 🔗 Публичная демонстрация (GitHub Pages)
+
+| Что | Ссылка |
+|---|---|
+| **Витрина прототипа** (вход на обе версии) | https://k-vetal.github.io/soavtor-ai-contribution-assistant/ |
+| **Версия 2 «nexra»** — тёмная агентная консоль | https://k-vetal.github.io/soavtor-ai-contribution-assistant/prototype/v2/ |
+| **Версия 1 «классика»** — светлый интерфейс | https://k-vetal.github.io/soavtor-ai-contribution-assistant/prototype/v1/ |
+| **Выбор версии** (страница прототипа) | https://k-vetal.github.io/soavtor-ai-contribution-assistant/prototype/ |
+| Руководство студента (PDF) | https://k-vetal.github.io/soavtor-ai-contribution-assistant/docs/guide-student.pdf |
+| Руководство преподавателя (PDF) | https://k-vetal.github.io/soavtor-ai-contribution-assistant/docs/guide-teacher.pdf |
+
+Публикуется из ветки `main`, каталог `/` (`build_type: legacy` + `.nojekyll`), HTTPS включён.
+Прототип работает целиком в браузере: сервер для демонстрации не нужен.
+
 Прототип сервиса для защиты итогового проекта курса «Проектирование и разработка ИС»
 (бакалавриат). Перед личным собеседованием студент проходит 15–20-минутный структурированный
 **бриф** с ИИ-ассистентом по этапам жизненного цикла своего проекта: само-отчёты, рандомизированные
