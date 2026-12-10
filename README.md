@@ -20,6 +20,20 @@
 | `BRIEF.md` | Бриф кейса: проблема, выбранный фрагмент, метрики «ШОВ», двухслойные щупы, пилот |
 | `soavtor_assistant_framework.md` | Обоснование решения и опора на исследования (Bastani, EiPE, AIAS, two-lane, EJ) |
 | `prototype/` | Кликабельный прототип сайта: 7 экранов, демо-данные, смоук-тест |
+| `docs/` | Руководство студента и руководство преподавателя (Markdown + PDF) |
+
+## Документы для участников
+
+| Документ | Markdown | PDF |
+|---|---|---|
+| Руководство студента: маршрут, декларация, бриф, чтение своих баллов, права, чек-лист | [`docs/guide-student.md`](docs/guide-student.md) | [`docs/guide-student.pdf`](docs/guide-student.pdf) |
+| Руководство преподавателя: чтение отчёта, двухкомпонентная оценка, протокол собеседования, пилот, этика | [`docs/guide-teacher.md`](docs/guide-teacher.md) | [`docs/guide-teacher.pdf`](docs/guide-teacher.pdf) |
+
+PDF пересобираются из Markdown одной командой (нужен установленный Edge или Chrome):
+
+```bash
+node docs/build-pdf.js
+```
 
 ## Запуск прототипа
 
